@@ -1,0 +1,12 @@
+# ChromaDB configuration reference.
+# Applied via environment variables in docker-compose.yml — this file
+# documents the settings for local reference.
+
+anonymized_telemetry: false
+allow_reset: false          # prevent accidental collection wipe in production
+persist_directory: /chroma/chroma
+
+# HNSW index settings (applied per-collection at creation time in code)
+hnsw_space: cosine
+hnsw_construction_ef: 200
+hnsw_search_ef: 100

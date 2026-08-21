@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-typecheck:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install ruff and mypy
+        run: pip install ruff mypy pydantic pydantic-settings types-redis
+      - name: Ruff lint
+        run: ruff check mcp_server/src agents/src api/src shared/src
+      - name: Ruff format check
+        run: ruff format --check mcp_server/src agents/src api/src shared/src
+      - name: Mypy
+        run: |
+          mypy mcp_server/src agents/src api/src shared/src \
+            --ignore-missing-imports --strict
+
+  test-mcp-server:
+    name: Test — MCP Server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e "mcp_server[dev]"
+      - run: pytest mcp_server/tests/ -v --tb=short
+
+  test-agents:
+    name: Test — Agents
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e "agents[dev]"
+      - run: pytest agents/tests/ -v --tb=short
+        env:
+          REDIS_URL: redis://localhost:6379/0
+
+  test-api:
+    name: Test — API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e "api[dev]"
+      - run: pytest api/tests/ -v --tb=short
+
+  docker-build:
+    name: Docker Build Check
+    runs-on: ubuntu-latest
+    needs: [lint-and-typecheck]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build all images
+        run: docker compose build --parallel

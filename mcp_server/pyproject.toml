@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "synapse-mcp"
+version = "0.1.0"
+description = "Synapse — Custom MCP Tool Server"
+requires-python = ">=3.11"
+dependencies = [
+    # MCP Protocol
+    "mcp>=2.0",                # Anthropic MCP Python SDK — high-level MCPServer API
+    # Web framework for SSE transport
+    "starlette>=0.41",
+    "uvicorn[standard]>=0.32",
+    "httpx>=0.28",
+    # Config
+    "pydantic>=2.10",
+    "pydantic-settings>=2.6",
+    # Vector store + retrieval
+    "chromadb==0.6.0",
+    "rank-bm25>=0.2",
+    "sentence-transformers>=3.3",
+    # External data sources
+    "arxiv>=2.1",              # ArXiv paper search
+    "newsapi-python>=0.2",     # News API client
+    "beautifulsoup4>=4.13",
+    "lxml>=5.3",
+    # Analysis
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "xgboost>=2.1",
+    "scikit-learn>=1.5",       # required by xgboost's sklearn wrapper API (XGBClassifier)
+    # Logging
+    "structlog>=24.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "httpx>=0.28",             # for TestClient
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-beautifulsoup4",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/synapse_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ANN"]
+ignore = ["ANN101", "ANN102"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true

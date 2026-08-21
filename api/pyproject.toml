@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "synapse-api"
+version = "0.1.0"
+description = "Synapse — FastAPI Gateway with SSE Streaming"
+requires-python = ">=3.11"
+dependencies = [
+    # Web framework
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sse-starlette>=2.1",
+    # Rate limiting + session state
+    "redis[hiredis]>=5.2",
+    "slowapi>=0.1",            # Redis-backed rate limiter for FastAPI
+    # HTTP client (calls agent service)
+    "httpx>=0.28",
+    # Config & validation
+    "pydantic>=2.10",
+    "pydantic-settings>=2.6",
+    # Logging
+    "structlog>=24.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.28",             # for AsyncClient in tests
+    "fakeredis>=2.26",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-redis",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/synapse_api"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ANN"]
+ignore = ["ANN101", "ANN102"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
