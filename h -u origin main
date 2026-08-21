@@ -1,0 +1,122 @@
+[33m8e529c2[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m .
+ .env.example                                       |  56 [32m++++++[m
+ .github/workflows/ci.yml                           |  86 [32m++++++++[m
+ .github/workflows/deploy.yml                       |  33 [32m++++[m
+ .gitignore                                         |  55 [32m++++++[m
+ .pre-commit-config.yaml                            |  26 [32m+++[m
+ Makefile                                           |  89 [32m+++++++++[m
+ README.md                                          |  84 [32m++++++++[m
+ agents.zip                                         | Bin [31m0[m -> [32m104934[m bytes
+ agents/Dockerfile                                  |  34 [32m++++[m
+ agents/pyproject.toml                              |  66 [32m+++++++[m
+ agents/src/synapse_agents/__init__.py              |   0
+ agents/src/synapse_agents/config.py                |  41 [32m++++[m
+ agents/src/synapse_agents/graph/__init__.py        |   0
+ agents/src/synapse_agents/graph/builder.py         | 105 [32m++++++++++[m
+ agents/src/synapse_agents/graph/router.py          |  15 [32m++[m
+ agents/src/synapse_agents/graph/state.py           |  36 [32m++++[m
+ agents/src/synapse_agents/main.py                  | 219 [32m+++++++++++++++++++++[m
+ agents/src/synapse_agents/mcp_client/__init__.py   |   0
+ agents/src/synapse_agents/mcp_client/client.py     |  71 [32m+++++++[m
+ .../src/synapse_agents/mcp_client/tool_registry.py |   0
+ agents/src/synapse_agents/memory/__init__.py       |   0
+ agents/src/synapse_agents/memory/redis_store.py    |  73 [32m+++++++[m
+ agents/src/synapse_agents/memory/semantic_cache.py | 137 [32m+++++++++++++[m
+ agents/src/synapse_agents/nodes/__init__.py        |   0
+ agents/src/synapse_agents/nodes/analyst.py         | 101 [32m++++++++++[m
+ agents/src/synapse_agents/nodes/critic.py          | 103 [32m++++++++++[m
+ agents/src/synapse_agents/nodes/researcher.py      | 122 [32m++++++++++++[m
+ agents/src/synapse_agents/nodes/supervisor.py      | 114 [32m+++++++++++[m
+ agents/src/synapse_agents/nodes/synthesizer.py     |  89 [32m+++++++++[m
+ .../src/synapse_agents/observability/__init__.py   |   0
+ .../observability/langfuse_tracer.py               |  87 [32m++++++++[m
+ agents/tests/__init__.py                           |   0
+ agents/tests/conftest.py                           |  12 [32m++[m
+ agents/tests/test_graph.py                         |  56 [32m++++++[m
+ agents/tests/test_memory/__init__.py               |   0
+ agents/tests/test_memory/test_redis_store.py       |  69 [32m+++++++[m
+ agents/tests/test_memory/test_semantic_cache.py    |  85 [32m++++++++[m
+ agents/tests/test_nodes/__init__.py                |   0
+ agents/tests/test_nodes/test_analyst.py            | 120 [32m+++++++++++[m
+ agents/tests/test_nodes/test_critic.py             |  87 [32m++++++++[m
+ agents/tests/test_nodes/test_researcher.py         | 127 [32m++++++++++++[m
+ agents/tests/test_nodes/test_supervisor.py         |  80 [32m++++++++[m
+ api/Dockerfile                                     |  34 [32m++++[m
+ api/pyproject.toml                                 |  56 [32m++++++[m
+ api/src/synapse_api/__init__.py                    |   0
+ api/src/synapse_api/config.py                      |  25 [32m+++[m
+ api/src/synapse_api/dependencies.py                |  37 [32m++++[m
+ api/src/synapse_api/main.py                        |  67 [32m+++++++[m
+ api/src/synapse_api/middleware/__init__.py         |   0
+ api/src/synapse_api/middleware/auth.py             |  29 [32m+++[m
+ api/src/synapse_api/middleware/rate_limit.py       |  51 [32m+++++[m
+ api/src/synapse_api/middleware/request_id.py       |  24 [32m+++[m
+ api/src/synapse_api/routers/__init__.py            |   0
+ api/src/synapse_api/routers/v1/__init__.py         |   0
+ api/src/synapse_api/routers/v1/health.py           |  53 [32m+++++[m
+ api/src/synapse_api/routers/v1/intelligence.py     |  64 [32m++++++[m
+ api/src/synapse_api/routers/v1/sessions.py         |  27 [32m+++[m
+ api/src/synapse_api/schemas/__init__.py            |   0
+ api/src/synapse_api/schemas/requests.py            |  10 [32m+[m
+ api/src/synapse_api/schemas/responses.py           |  15 [32m++[m
+ api/tests/__init__.py                              |   0
+ api/tests/conftest.py                              |  22 [32m+++[m
+ api/tests/test_middleware.py                       |  46 [32m+++++[m
+ api/tests/test_routers/__init__.py                 |   0
+ api/tests/test_routers/test_health.py              |  21 [32m++[m
+ api/tests/test_routers/test_intelligence.py        |  41 [32m++++[m
+ benchmarks/results/.gitkeep                        |   0
+ docker-compose.dev.yml                             | 124 [32m++++++++++++[m
+ docker-compose.yml                                 | 148 [32m++++++++++++++[m
+ docs/architecture.md                               |  85 [32m++++++++[m
+ docs/benchmarks.md                                 |  51 [32m+++++[m
+ docs/diagrams/.gitkeep                             |   0
+ docs/mcp-protocol.md                               |  49 [32m+++++[m
+ infra/chromadb/chroma_config.yaml                  |  12 [32m++[m
+ infra/redis/redis.conf                             |  19 [32m++[m
+ mcp_server/Dockerfile                              |  34 [32m++++[m
+ mcp_server/pyproject.toml                          |  67 [32m+++++++[m
+ mcp_server/src/synapse_mcp/__init__.py             |   0
+ mcp_server/src/synapse_mcp/config.py               |  30 [32m+++[m
+ mcp_server/src/synapse_mcp/schemas/__init__.py     |   0
+ mcp_server/src/synapse_mcp/schemas/tools.py        |   0
+ mcp_server/src/synapse_mcp/server.py               |  86 [32m++++++++[m
+ mcp_server/src/synapse_mcp/tools/__init__.py       |   0
+ mcp_server/src/synapse_mcp/tools/arxiv_search.py   |  56 [32m++++++[m
+ mcp_server/src/synapse_mcp/tools/base.py           |   0
+ mcp_server/src/synapse_mcp/tools/data_analysis.py  | 182 [32m+++++++++++++++++[m
+ mcp_server/src/synapse_mcp/tools/knowledge_base.py | 105 [32m++++++++++[m
+ mcp_server/src/synapse_mcp/tools/news_search.py    |  74 [32m+++++++[m
+ mcp_server/src/synapse_mcp/tools/web_scrape.py     |  82 [32m++++++++[m
+ mcp_server/tests/__init__.py                       |   0
+ mcp_server/tests/conftest.py                       |  12 [32m++[m
+ mcp_server/tests/test_server.py                    |  52 [32m+++++[m
+ mcp_server/tests/test_tools/__init__.py            |   0
+ mcp_server/tests/test_tools/test_arxiv.py          |  60 [32m++++++[m
+ mcp_server/tests/test_tools/test_news.py           |  79 [32m++++++++[m
+ scripts/benchmark.py                               | 128 [32m++++++++++++[m
+ scripts/seed_kb.py                                 | 118 [32m+++++++++++[m
+ scripts/smoke_test.py                              | 100 [32m++++++++++[m
+ shared/pyproject.toml                              |  16 [32m++[m
+ shared/src/synapse_shared/__init__.py              |   0
+ shared/src/synapse_shared/exceptions.py            |  35 [32m++++[m
+ shared/src/synapse_shared/logging.py               |  38 [32m++++[m
+ shared/src/synapse_shared/models.py                |  59 [32m++++++[m
+ tests/__init__.py                                  |   0
+ tests/conftest.py                                  |  16 [32m++[m
+ tests/test_e2e_query.py                            |  80 [32m++++++++[m
+ tests/test_mcp_agent_integration.py                |  35 [32m++++[m
+ ui/Dockerfile                                      |  36 [32m++++[m
+ ui/app.py                                          | 117 [32m+++++++++++[m
+ ui/components/__init__.py                          |   0
+ ui/components/metrics_card.py                      |   0
+ ui/components/report_viewer.py                     |   0
+ ui/components/stream_display.py                    |   0
+ ui/pages/1_Intelligence.py                         |   8 [32m+[m
+ ui/pages/2_Traces.py                               |  32 [32m+++[m
+ ui/pages/3_Benchmarks.py                           |  48 [32m+++++[m
+ ui/requirements.txt                                |   5 [32m+[m
+ ui/utils/__init__.py                               |   0
+ ui/utils/api_client.py                             |  61 [32m++++++[m
+ ui/utils/sse_handler.py                            |   0
+ 120 files changed, 5439 insertions(+)
